@@ -211,12 +211,6 @@ table, .Reactable {
   color: $body-color;
 }
 
-/* announcement badge, square corners regardless of cascade order */
-
-#quarto-announcement .badge {
-  border-radius: 0;
-}
-
 .badge a,
 .badge a:hover {
   color: whitesmoke;
@@ -550,6 +544,12 @@ blockquote {
 
 blockquote > :last-child {
   margin-bottom: 0;
+}
+
+/* announcement badge, square corners regardless of cascade order */
+
+#quarto-announcement .badge {
+  border-radius: 0;
 }
 
 /* typeform signup form */
