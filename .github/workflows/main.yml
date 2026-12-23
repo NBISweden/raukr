@@ -17,15 +17,17 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # site timestamps use the system time zone, so build in Swedish time
+      TZ: Europe/Stockholm
     steps:
       - name: Check out repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: 1.10.18
-      - run: quarto --version
+          version: 1.11.10
       - run: quarto add --no-prompt quarto-ext/fontawesome
       - run: quarto add --no-prompt royfrancis/quarto-particles
 
@@ -34,11 +36,8 @@ jobs:
         env:
           TZ: Europe/Stockholm
 
-      - name: Configure Github Pages
-        uses: actions/configure-pages@v6
-
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'docs'
 
