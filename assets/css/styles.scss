@@ -91,6 +91,11 @@ body {
   letter-spacing: 0.1em;
 }
 
+/* current page */
+.navbar .nav-link.active {
+  font-weight: 700;
+}
+
 .nav-footer {
   background-color: $footer-bg;
   color: $footer-fg;
@@ -119,6 +124,10 @@ table td {
 
 table, .Reactable {
   font-size: 0.85em;
+}
+
+table {
+  background-color: white;
 }
 
 /* buttons */
@@ -417,10 +426,7 @@ $callout-icon-color: str-replace("#{$body-color}", "#", "%23");
   display: -ms-grid;
   display: grid;
   gap: 1em;
-}
-
-.profile-about {
-  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
 }
 
 .profile-child {
@@ -432,11 +438,6 @@ $callout-icon-color: str-replace("#{$body-color}", "#", "%23");
   width: 250px;
   -o-object-fit: cover;
   object-fit: cover;
-}
-
-.profile-about img {
-  height: 150px;
-  width: 150px;
 }
 
 .profile-effect {
