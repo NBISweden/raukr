@@ -34,7 +34,7 @@ website:
   announcement:
     icon: info-circle
     dismissable: true
-    content: "If you are interested in participating in RaukR 2027, sign up to express interest! You will be notified when registration opens. Go to [[{{< fa clipboard-list >}} Form]{.badge .btn-primary}](https://nbis.typeform.com/to/dHx6xuWn) "
+    content: "Interested in RaukR 2027? Get notified when registration opens. [[{{< fa clipboard-list >}} Sign up]{.badge .btn-primary}](https://nbis.typeform.com/to/dHx6xuWn)"
     type: primary
     position: above-navbar
 
