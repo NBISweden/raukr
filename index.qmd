@@ -21,11 +21,8 @@ filters:
 ::: {.home-container .column-page}
 ::: {.home-inner}
 
-::: {.home-float}
-### NBIS Summer School
-:::
-
-## [RaukR • Data Science With R]{.large}
+#### NBIS Training • Summer School
+## [RaukR • Data Science With R]{.large} {style="margin-top:0;"}
 ::: {style="margin-bottom:1em;"}
 #### Master the R programming ecosystem on our annual 2 week summer school in Visby, Gotland, Sweden
 :::
