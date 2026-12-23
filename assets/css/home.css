@@ -1,4 +1,4 @@
-/* css style for landing page */
+/* home page styles */
 
 .navbar {
   background-color: transparent !important;
@@ -15,8 +15,8 @@
    at the top and the box is simply pushed down to overlap the bottom of the hero. The overlap scales with the window width but is clamped to 10-30% of the hero height, so the box always sits on the hero whatever the window size and the header height. Everything after the box flows below it as usual. */
 
 :root {
-  --hero-height: 650px; /* from the top of the page to the bottom of the hero */
-  --hero-overlap: clamp(calc(var(--hero-height) * 0.1), 8vw + 2rem, calc(var(--hero-height) * 0.1));
+  --hero-height: clamp(280px, 50vh, 650px); /* from the top of the page to the bottom of the hero, half the window so the page fits one screen */
+  --hero-overlap: clamp(calc(var(--hero-height) * 0.1), 8vw + 2rem, calc(var(--hero-height) * 0.2));
 }
 
 /* the fixed header overlays the hero, so drop the padding quarto-nav.js sets inline for it Quarto's min-height for the content assumes that padding, so instead the page is at least the window height and the content takes up the space left, which keeps the footer at the bottom */
@@ -32,9 +32,11 @@ body {
   flex: 1 0 auto;
 }
 
-/* no extra space above the hero (Quarto adds a margin, and a padding on wide screens only) */
+/* no extra space above the hero (Quarto adds a margin, and a padding on wide screens only),
+   and none below the box either, so the page fits one screen */
 #quarto-content > main.content {
   margin-top: 0;
+  margin-bottom: 0;
   padding-top: 0;
 }
 
@@ -49,7 +51,7 @@ body {
   max-width: 1200px;
   margin-inline: auto;
   margin-top: calc(var(--hero-height) - var(--hero-overlap));
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -57,39 +59,19 @@ body {
 
 .home-inner {
   background-color: #eaf2f3;
-  padding: 1em 4em;
+  padding: 1.75em 4em;
   box-shadow: var(--shadow-medium);
   background-image: url('../images/binary.svg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   pointer-events: auto;
-  position: relative;
-}
-
-/* separate box floating a fixed distance above the home box */
-.home-float {
-  position: absolute;
-  bottom: calc(100% + 1rem);
-  left: 4em;
-  background-color: #eaf2f3;
-  padding: 0.8em 1em;
-  box-shadow: var(--shadow-medium);
-}
-
-.home-float h3 {
-  margin: 0;
-  color: inherit;
 }
 
 /* narrower sides on small screens, the top and bottom stay as above */
 @media only screen and (max-width: 576px) {
   .home-inner {
-    padding: 0.5em 1em;
-  }
-
-  .home-float {
-    left: 1em;
+    padding-inline: 1em;
   }
 }
 
